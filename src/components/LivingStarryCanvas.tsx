@@ -1,4 +1,5 @@
 import { useReducedMotion } from 'framer-motion';
+import { assetPath } from '../utils/assetPath';
 
 interface LivingStarryCanvasProps {
   src: string;
@@ -6,9 +7,9 @@ interface LivingStarryCanvasProps {
   className?: string;
 }
 
-const STARRY_MP4_SRC = '/images/starry-night.mp4';
-const STARRY_GIF_SRC = '/images/starry-night.gif';
-const VAN_GOGH_CUTOUT_SRC = '/images/van-gogh-cutout.png';
+const STARRY_MP4_SRC = assetPath('/images/starry-night.mp4');
+const STARRY_GIF_SRC = assetPath('/images/starry-night.gif');
+const VAN_GOGH_CUTOUT_SRC = assetPath('/images/van-gogh-cutout.png');
 
 /**
  * Displays the user's chosen GIPHY Starry Night animation (MP4 primary for smooth

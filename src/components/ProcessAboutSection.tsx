@@ -3,6 +3,7 @@ import type { Language } from '../types/portfolio';
 import type { Translations } from '../i18n/translations';
 import { processSteps, testimonials } from '../data/portfolioData';
 import { siteConfig } from '../data/siteConfig';
+import { assetPath } from '../utils/assetPath';
 
 interface ProcessAboutSectionProps {
   lang: Language;
@@ -132,7 +133,7 @@ export function ProcessAboutSection({ lang, t, onOpenQuote }: ProcessAboutSectio
             <div className="lg:col-span-5 space-y-6">
               <div className="overflow-hidden rounded-[16px] border border-[#d8b25a]/28 bg-[#0e1b2b] p-3">
                 <img
-                  src="/images/service-color.jpg"
+                  src={assetPath('/images/service-color.jpg')}
                   alt="Fine-art twilight alpine mountain color grading study representing Starry Art craft"
                   loading="lazy"
                   decoding="async"

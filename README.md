@@ -2,7 +2,8 @@
 
 A dark luxury, museum-inspired photo editing and color grading portfolio built with **React**, **TypeScript**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Lenis**.
 
-- **Live Demo:** https://starry-art-portfolio.vercel.app
+- **Live Demo (GitHub Pages):** https://yasmeenhosam.github.io/starryArt-Gallery/
+- **Live Demo (Vercel):** https://starry-art-portfolio.vercel.app
 
 ## Features
 - **Museum Zoom-Out Hero:** Features the animated GIPHY *Starry Night* sky behind a custom transparent cutout portrait of Vincent van Gogh that smoothly pulls back on scroll into an ornate gilt museum frame with an overhead brass picture light and engraved plaque.

@@ -1,5 +1,6 @@
 import { curatedProjects } from '../data/portfolioData';
 import { siteConfig } from '../data/siteConfig';
+import { assetPath } from '../utils/assetPath';
 import type { AdobePortfolioFeed, PortfolioProject, ServiceId } from '../types/portfolio';
 
 const VALID_CATEGORIES: ServiceId[] = ['portrait', 'commercial', 'wedding', 'color'];
@@ -7,11 +8,14 @@ const VALID_CATEGORIES: ServiceId[] = ['portrait', 'commercial', 'wedding', 'col
 function normalizeProject(raw: unknown, idx: number): PortfolioProject | null {
   if (!raw || typeof raw !== 'object') return null;
   const item = raw as Record<string, unknown>;
-  const afterImage = typeof item.afterImage === 'string' && item.afterImage.trim() ? item.afterImage.trim() : '';
-  if (!afterImage) return null;
+  const afterImageRaw = typeof item.afterImage === 'string' && item.afterImage.trim() ? item.afterImage.trim() : '';
+  if (!afterImageRaw) return null;
 
+  const afterImage = assetPath(afterImageRaw);
   const beforeImage =
-    typeof item.beforeImage === 'string' && item.beforeImage.trim() ? item.beforeImage.trim() : afterImage;
+    typeof item.beforeImage === 'string' && item.beforeImage.trim()
+      ? assetPath(item.beforeImage.trim())
+      : afterImage;
 
   const catRaw = typeof item.category === 'string' ? item.category.toLowerCase() : 'color';
   const category: ServiceId = VALID_CATEGORIES.includes(catRaw as ServiceId)

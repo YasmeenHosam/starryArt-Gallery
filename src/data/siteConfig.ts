@@ -1,3 +1,5 @@
+import { assetPath } from '../utils/assetPath';
+
 /**
  * Centralized personal, contact, Adobe Portfolio, and social configuration.
  * Edit these placeholders once to customize the entire published website.
@@ -38,14 +40,14 @@ export const siteConfig = {
      * Example: 'https://formspree.io/f/yourFormId'
      */
     formEndpoint: import.meta.env.VITE_CONTACT_FORM_ENDPOINT ?? '',
-    cvUrl: '/Mohamed-Emad-CV-Placeholder.txt',
+    cvUrl: assetPath('/Mohamed-Emad-CV-Placeholder.txt'),
   },
   adobePortfolio: {
     /**
      * Local JSON feed loaded silently at startup.
      * Edit public/data/adobe-portfolio.json to add/update your Adobe Portfolio projects.
      */
-    jsonPath: '/data/adobe-portfolio.json',
+    jsonPath: assetPath('/data/adobe-portfolio.json'),
     profileUrl: 'https://starryart.myportfolio.com',
   },
   socials: {

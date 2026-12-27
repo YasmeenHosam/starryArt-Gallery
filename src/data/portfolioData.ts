@@ -1,3 +1,4 @@
+import { assetPath } from '../utils/assetPath';
 import type {
   PortfolioProject,
   ProcessStep,
@@ -5,12 +6,12 @@ import type {
   Testimonial,
 } from '../types/portfolio';
 
-export const HERO_ARTWORK_SRC = '/images/hero-starry-portrait.jpg';
+export const HERO_ARTWORK_SRC = assetPath('/images/hero-starry-portrait.jpg');
 
 export const servicePillars: ServicePillar[] = [
   {
     id: 'portrait',
-    image: '/images/service-portrait.jpg',
+    image: assetPath('/images/service-portrait.jpg'),
     objectPosition: '50% 12%',
     title: {
       en: 'Portrait & Fashion Retouching',
@@ -35,7 +36,7 @@ export const servicePillars: ServicePillar[] = [
   },
   {
     id: 'commercial',
-    image: '/images/service-commercial.jpg',
+    image: assetPath('/images/service-commercial.jpg'),
     title: {
       en: 'Commercial & Product',
       ar: 'المنتجات والإعلانات',
@@ -59,7 +60,7 @@ export const servicePillars: ServicePillar[] = [
   },
   {
     id: 'wedding',
-    image: '/images/service-wedding.jpg',
+    image: assetPath('/images/service-wedding.jpg'),
     objectPosition: '50% 35%',
     title: {
       en: 'Wedding & Editorial',
@@ -84,7 +85,7 @@ export const servicePillars: ServicePillar[] = [
   },
   {
     id: 'color',
-    image: '/images/service-color.jpg',
+    image: assetPath('/images/service-color.jpg'),
     title: {
       en: 'Color Grading & Restoration',
       ar: 'تصحيح الألوان والترميم',
@@ -120,8 +121,8 @@ export const curatedProjects: PortfolioProject[] = [
     client: 'Atelier Vance Paris',
     year: '2026',
     location: 'Paris · Remote',
-    beforeImage: '/images/work-fashion-before.jpg',
-    afterImage: '/images/work-fashion-after.jpg',
+    beforeImage: assetPath('/images/work-fashion-before.jpg'),
+    afterImage: assetPath('/images/work-fashion-after.jpg'),
     objectPosition: '50% 18%',
     summary: {
       en: 'Sculpted chiaroscuro beauty retouch pairing warm ochre skin luminance against a refined midnight-slate studio shadow curve.',
@@ -155,8 +156,8 @@ export const curatedProjects: PortfolioProject[] = [
     client: 'Maison Kaelen Geneva',
     year: '2026',
     location: 'Geneva · Remote',
-    beforeImage: '/images/work-product-before.jpg',
-    afterImage: '/images/work-product-after.jpg',
+    beforeImage: assetPath('/images/work-product-before.jpg'),
+    afterImage: assetPath('/images/work-product-after.jpg'),
     summary: {
       en: 'Precision dust removal, crystal reflection reconstruction, and dramatic specular grading for a timepiece and solitaire launch.',
       ar: 'إزالة دقيقة للغبار وإعادة بناء انعكاسات الزجاج وتدريج لمعان الماس لحملة إطلاق ساعة وخاتم فاخر.',
@@ -189,8 +190,8 @@ export const curatedProjects: PortfolioProject[] = [
     client: 'Lina & Marco Studio',
     year: '2025',
     location: 'Florence · Remote',
-    beforeImage: '/images/work-wedding-before.jpg',
-    afterImage: '/images/work-wedding-after.jpg',
+    beforeImage: assetPath('/images/work-wedding-before.jpg'),
+    afterImage: assetPath('/images/work-wedding-after.jpg'),
     objectPosition: '50% 42%',
     summary: {
       en: 'Full 680-frame editorial wedding gallery unified under warm stone highlights and soft cool museum shadows.',
@@ -224,8 +225,8 @@ export const curatedProjects: PortfolioProject[] = [
     client: 'Helios Architectural Press',
     year: '2026',
     location: 'Mallorca · Remote',
-    beforeImage: '/images/work-estate-before.jpg',
-    afterImage: '/images/work-estate-after.jpg',
+    beforeImage: assetPath('/images/work-estate-before.jpg'),
+    afterImage: assetPath('/images/work-estate-after.jpg'),
     summary: {
       en: 'Balanced exposure blending and twilight sky grading transforming flat dusk brackets into a rich interior-exterior study.',
       ar: 'دمج تعريضات الإضاءة وتصحيح سماء الغسق لتحويل لقطة معمارية مسطحة إلى صورة متوازنة بين الداخل والخارج.',
@@ -258,8 +259,8 @@ export const curatedProjects: PortfolioProject[] = [
     client: 'Osteria Solis',
     year: '2025',
     location: 'Milan · Remote',
-    beforeImage: '/images/work-food-before.jpg',
-    afterImage: '/images/work-food-after.jpg',
+    beforeImage: assetPath('/images/work-food-before.jpg'),
+    afterImage: assetPath('/images/work-food-after.jpg'),
     summary: {
       en: 'Rich candlelit dining color grade enhancing warm sauce gloss and handmade pasta texture against matte dark stone.',
       ar: 'تصحيح ألوان سينمائي بإضاءة الشموع يبرز لمعان الصلصة وملمس المعكرونة اليدوية فوق حجر داكن مطفي.',
@@ -292,8 +293,8 @@ export const curatedProjects: PortfolioProject[] = [
     client: 'Northlight Travel Quarterly',
     year: '2026',
     location: 'Dolomites · Remote',
-    beforeImage: '/images/work-alpine-before.jpg',
-    afterImage: '/images/service-color.jpg',
+    beforeImage: assetPath('/images/work-alpine-before.jpg'),
+    afterImage: assetPath('/images/service-color.jpg'),
     summary: {
       en: 'Teal-and-ochre split toning bringing atmospheric separation to misty twilight peaks reflected in glacial water.',
       ar: 'تدرج لوني متوازن بين الأزرق العميق والعنبر يبرز ضباب القمم الجبلية وانعكاسها فوق البحيرة.',
