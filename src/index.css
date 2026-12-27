@@ -16,9 +16,9 @@
   --color-border-gold: rgba(216, 178, 90, 0.34);
 
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-arabic-display: "Amiri", "Cormorant Garamond", Georgia, serif;
-  --font-arabic-sans: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-arabic-sans: "IBM Plex Sans Arabic", "Source Sans 3", system-ui, sans-serif;
 }
 
 @layer base {
@@ -26,7 +26,7 @@
     background-color: #0b1522;
     color: #ebe5d8;
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     color-scheme: dark;
   }
 
@@ -75,14 +75,30 @@
   font-family: var(--font-display);
 }
 
+.font-latin-display {
+  font-family: var(--font-display);
+}
+
 html[dir="rtl"] .font-display {
   font-family: var(--font-arabic-display);
   letter-spacing: 0 !important;
   line-height: 1.3;
 }
 
+html[dir="rtl"] .font-latin-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.bidi-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
 }
 
 /* Deep midnight-blue plaster museum wall illumination */
@@ -143,6 +159,24 @@ html[dir="rtl"] .font-display {
     inset 0 0 0 1px rgba(216, 178, 90, 0.48);
 }
 
+/* Museum exhibition plate styling carrying hero craft below the fold */
+.exhibition-plate {
+  border-radius: 4px;
+  border: 1px solid rgba(216, 178, 90, 0.24);
+  background: linear-gradient(180deg, #101e30 0%, #0c1725 100%);
+  box-shadow:
+    0 16px 40px rgba(2, 6, 14, 0.42),
+    inset 0 0 0 1px rgba(235, 229, 216, 0.05);
+}
+
+.exhibition-plate-frame {
+  border-radius: 3px;
+  border: 1px solid rgba(216, 178, 90, 0.34);
+  box-shadow:
+    0 24px 60px rgba(2, 6, 14, 0.62),
+    inset 0 0 0 1px rgba(242, 220, 155, 0.12);
+}
+
 /* Engraved brushed-brass museum wall plaque */
 .museum-plaque {
   background: linear-gradient(180deg, #2b2416 0%, #1b160d 55%, #120f09 100%);
@@ -181,11 +215,24 @@ html[dir="rtl"] .font-display {
   height: 0.1em;
   min-height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(216, 178, 90, 0.18) 0%, #d8b25a 28%, #f0d07a 68%, rgba(216, 178, 90, 0.12) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(216, 178, 90, 0.18) 0%,
+    #d8b25a 28%,
+    #f0d07a 68%,
+    rgba(216, 178, 90, 0.12) 100%
+  );
   transform: rotate(-1.2deg);
 }
 
 html[dir="rtl"] .brush-underline::after {
+  background: linear-gradient(
+    270deg,
+    rgba(216, 178, 90, 0.18) 0%,
+    #d8b25a 28%,
+    #f0d07a 68%,
+    rgba(216, 178, 90, 0.12) 100%
+  );
   transform: rotate(1.2deg);
 }
 
@@ -206,26 +253,47 @@ html[dir="rtl"] .brush-underline::after {
   text-underline-offset: 6px;
 }
 
-/* Living cinemagraph breathing motion on the Starry Night painting */
+/* Subtle museum Ken Burns breathing motion on the cohesive high-res Starry Night painting */
 @keyframes starryBreath {
   0% {
-    transform: scale(1.02) translate3d(0%, 0%, 0);
+    transform: scale(1.015) translate3d(0%, 0%, 0);
   }
-  33% {
-    transform: scale(1.055) translate3d(-0.9%, -0.45%, 0);
+  35% {
+    transform: scale(1.045) translate3d(-0.65%, -0.35%, 0);
   }
-  66% {
-    transform: scale(1.04) translate3d(0.75%, -0.35%, 0);
+  70% {
+    transform: scale(1.032) translate3d(0.55%, -0.25%, 0);
   }
   100% {
-    transform: scale(1.02) translate3d(0%, 0%, 0);
+    transform: scale(1.015) translate3d(0%, 0%, 0);
   }
 }
 
 .starry-living-img {
-  animation: starryBreath 18s ease-in-out infinite;
+  animation: starryBreath 24s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   will-change: transform;
-  transform-origin: 58% 40%;
+  transform-origin: 62% 38%;
+}
+
+html[dir="rtl"] .starry-living-img {
+  transform-origin: 38% 38%;
+}
+
+/* Restrained gallery scroll cue drift (replaces aggressive bounce easing) */
+@keyframes scrollCueDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+    opacity: 1;
+  }
+}
+
+.scroll-cue-drift {
+  animation: scrollCueDrift 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
 }
 
 /* Soft floating golden dust motes inside the overhead museum spotlight cone */
@@ -245,12 +313,33 @@ html[dir="rtl"] .brush-underline::after {
   will-change: transform, opacity;
 }
 
+/* Skip link revealed smoothly on keyboard focus */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 60;
+  transform: translateY(-160%);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
   .starry-living-img,
-  .spotlight-mote {
-    animation: none;
+  .spotlight-mote,
+  .scroll-cue-drift {
+    animation: none !important;
   }
 }

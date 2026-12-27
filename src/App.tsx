@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import Lenis from 'lenis';
 import type {
   InquiryMode,
@@ -10,6 +10,7 @@ import { translations } from './i18n/translations';
 import { curatedProjects } from './data/portfolioData';
 import { siteConfig } from './data/siteConfig';
 import { loadAdobePortfolioFeed } from './services/adobePortfolio';
+import { scrollToSectionId } from './utils/dom';
 import { Navbar } from './components/Navbar';
 import { MuseumHero } from './components/MuseumHero';
 import { ServicesSection } from './components/ServicesSection';
@@ -25,8 +26,32 @@ const QuoteModal = lazy(() =>
   import('./components/QuoteModal').then((m) => ({ default: m.QuoteModal }))
 );
 
+const LANG_STORAGE_KEY = 'starryart:lang';
+const SUPPORTED_LANGS: readonly Language[] = ['en', 'ar', 'de'];
+
+function isLanguage(value: string | null): value is Language {
+  return value !== null && (SUPPORTED_LANGS as readonly string[]).includes(value);
+}
+
+function getInitialLanguage(): Language {
+  if (typeof window === 'undefined') return 'en';
+  try {
+    const paramLang = new URLSearchParams(window.location.search).get('lang');
+    if (isLanguage(paramLang)) return paramLang;
+  } catch {
+    // Ignore malformed query strings.
+  }
+  try {
+    const storedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (isLanguage(storedLang)) return storedLang;
+  } catch {
+    // Ignore storage access restrictions.
+  }
+  return 'en';
+}
+
 export function App() {
-  const [lang, setLang] = useState<Language>('en');
+  const [lang, setLang] = useState<Language>(getInitialLanguage);
   const t = translations[lang];
 
   const [projects, setProjects] = useState<PortfolioProject[]>(curatedProjects);
@@ -35,29 +60,54 @@ export function App() {
   );
 
   const [workFilter, setWorkFilter] = useState<ServiceId | 'all'>('all');
-  const [activeLightbox, setActiveLightbox] = useState<PortfolioProject | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    projectId: string;
+    context: 'featured' | 'work';
+  } | null>(null);
   const [quoteModal, setQuoteModal] = useState<{
     open: boolean;
     mode: InquiryMode;
+    prefillCategory?: ServiceId;
     prefillSubject?: string;
   }>({ open: false, mode: 'freelance' });
 
-  // Sync document language, direction (RTL for Arabic), and title
+  // Sync document language, direction (RTL for Arabic), title, meta description, and persistence
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = t.meta.title;
-  }, [lang, t.meta.title]);
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', t.meta.description);
+
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage write restrictions.
+    }
+
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('lang') && url.searchParams.get('lang') !== lang) {
+        url.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+    } catch {
+      // Ignore history API restrictions.
+    }
+  }, [lang, t.meta.title, t.meta.description]);
 
   // Load Adobe Portfolio project entries quietly from public/data/adobe-portfolio.json
   useEffect(() => {
-    const controller = new AbortController();
-    loadAdobePortfolioFeed(controller.signal).then((feed) => {
-      if (controller.signal.aborted) return;
+    let cancelled = false;
+    loadAdobePortfolioFeed().then((feed) => {
+      if (cancelled) return;
       setProjects(feed.projects);
       setAdobePortfolioUrl(feed.adobePortfolioUrl);
     });
-    return () => controller.abort();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Desktop-only silky smooth wheel scrolling (mobile uses crisp native touch physics)
@@ -85,27 +135,66 @@ export function App() {
     };
   }, []);
 
+  const featuredProjects = useMemo(() => {
+    const featured = projects.filter((p) => p.featured).slice(0, 4);
+    return featured.length > 0 ? featured : projects.slice(0, 4);
+  }, [projects]);
+
+  const filteredWorkProjects = useMemo(
+    () =>
+      workFilter === 'all'
+        ? projects
+        : projects.filter((project) => project.category === workFilter),
+    [projects, workFilter]
+  );
+
+  const lightboxList = useMemo(() => {
+    if (!lightboxState) return [];
+    return lightboxState.context === 'featured'
+      ? featuredProjects
+      : filteredWorkProjects;
+  }, [lightboxState, featuredProjects, filteredWorkProjects]);
+
+  const activeLightboxIndex = lightboxState
+    ? lightboxList.findIndex((item) => item.id === lightboxState.projectId)
+    : -1;
+
+  const activeLightbox =
+    activeLightboxIndex >= 0 ? lightboxList[activeLightboxIndex] : null;
+
   const handleNavigateLightbox = (direction: 'prev' | 'next') => {
-    if (!activeLightbox) return;
-    const idx = projects.findIndex((item) => item.id === activeLightbox.id);
-    if (idx === -1) return;
+    if (!lightboxState || lightboxList.length <= 1 || activeLightboxIndex === -1) return;
     const nextIdx =
       direction === 'next'
-        ? (idx + 1) % projects.length
-        : (idx - 1 + projects.length) % projects.length;
-    setActiveLightbox(projects[nextIdx]);
+        ? (activeLightboxIndex + 1) % lightboxList.length
+        : (activeLightboxIndex - 1 + lightboxList.length) % lightboxList.length;
+    setLightboxState({
+      ...lightboxState,
+      projectId: lightboxList[nextIdx].id,
+    });
   };
 
-  const openQuote = (mode: InquiryMode = 'freelance', prefillSubject?: string) => {
-    setQuoteModal({ open: true, mode, prefillSubject });
+  const openLightbox = (project: PortfolioProject, context: 'featured' | 'work') => {
+    setLightboxState({ projectId: project.id, context });
   };
 
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const openQuote = (
+    mode: InquiryMode = 'freelance',
+    prefillCategory?: ServiceId,
+    prefillSubject?: string
+  ) => {
+    setQuoteModal({ open: true, mode, prefillCategory, prefillSubject });
   };
 
   return (
     <div className="min-h-screen bg-[#0b1522] text-[#ebe5d8]">
+      <a
+        href="#main-content"
+        className="skip-link inline-flex min-h-[44px] items-center rounded-[4px] bg-[#d8b25a] px-4 py-3 text-sm font-semibold text-[#0b1522] shadow-lg"
+      >
+        {t.nav.skipToContent}
+      </a>
+
       <Navbar
         lang={lang}
         t={t}
@@ -113,12 +202,16 @@ export function App() {
         onOpenQuote={(mode) => openQuote(mode ?? 'freelance')}
       />
 
-      <main className="relative overflow-x-clip">
+      <main id="main-content" tabIndex={-1} className="relative overflow-x-clip outline-none">
         <MuseumHero
           lang={lang}
           t={t}
-          onExploreServices={() => scrollToSection('services')}
-          onViewBeforeAfter={() => scrollToSection('before-after')}
+          featuredProjects={featuredProjects}
+          onInspectProject={(project) => openLightbox(project, 'featured')}
+          onExploreServices={() => scrollToSectionId('services')}
+          onViewBeforeAfter={() => scrollToSectionId('before-after')}
+          onOpenQuote={() => openQuote('freelance')}
+          onOpenRemoteRole={() => openQuote('remote')}
         />
 
         <ServicesSection
@@ -126,16 +219,16 @@ export function App() {
           t={t}
           onSelectServiceFilter={(id) => {
             setWorkFilter(id);
-            scrollToSection('work');
+            scrollToSectionId('work');
           }}
-          onBookService={(serviceTitle) => openQuote('freelance', serviceTitle)}
+          onBookService={(serviceId) => openQuote('freelance', serviceId)}
         />
 
         <FeaturedComparisonSection
           lang={lang}
           t={t}
           projects={projects}
-          onInspectProject={(project) => setActiveLightbox(project)}
+          onInspectProject={(project) => openLightbox(project, 'featured')}
         />
 
         <SelectedWorkSection
@@ -145,7 +238,7 @@ export function App() {
           adobePortfolioUrl={adobePortfolioUrl}
           activeFilter={workFilter}
           onFilterChange={setWorkFilter}
-          onOpenProject={(project) => setActiveLightbox(project)}
+          onOpenProject={(project) => openLightbox(project, 'work')}
         />
 
         <ProcessAboutSection
@@ -165,13 +258,15 @@ export function App() {
         {activeLightbox && (
           <ProjectLightbox
             project={activeLightbox}
+            platePosition={activeLightboxIndex + 1}
+            plateTotal={lightboxList.length}
             lang={lang}
             t={t}
-            onClose={() => setActiveLightbox(null)}
-            onNavigate={handleNavigateLightbox}
+            onClose={() => setLightboxState(null)}
+            onNavigate={lightboxList.length > 1 ? handleNavigateLightbox : undefined}
             onInquireSimilar={(project) => {
-              setActiveLightbox(null);
-              openQuote('freelance', project.title[lang]);
+              setLightboxState(null);
+              openQuote('freelance', project.category, project.title[lang]);
             }}
           />
         )}
@@ -180,6 +275,7 @@ export function App() {
           <QuoteModal
             open={quoteModal.open}
             initialMode={quoteModal.mode}
+            prefillCategory={quoteModal.prefillCategory}
             prefillSubject={quoteModal.prefillSubject}
             lang={lang}
             t={t}

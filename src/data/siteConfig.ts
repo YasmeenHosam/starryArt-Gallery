@@ -28,6 +28,11 @@ export const siteConfig = {
     yearsExperience: '7+',
     projectsDelivered: '420+',
     avgTurnaround: '24–48h',
+    avgTurnaroundLocalized: {
+      en: '24–48h',
+      ar: '24–48 ساعة',
+      de: '24–48 Std.',
+    },
     clientRetention: '94%',
   },
   contact: {
@@ -53,6 +58,19 @@ export const siteConfig = {
     instagram: 'https://instagram.com',
     behance: 'https://behance.net',
     linkedin: 'https://linkedin.com',
+  },
+  toolGroups: {
+    software: [
+      'Adobe Photoshop',
+      'Lightroom Classic',
+      'Capture One Pro',
+      'Camera Raw',
+      'Color.io',
+    ],
+    standards: [
+      'Frequency Separation',
+      'Calibrated Display (D65)',
+    ],
   },
   tools: [
     'Adobe Photoshop',

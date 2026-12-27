@@ -1,8 +1,41 @@
 import { curatedProjects } from '../data/portfolioData';
 import { siteConfig } from '../data/siteConfig';
-import type { AdobePortfolioFeed, PortfolioProject, ServiceId } from '../types/portfolio';
+import type {
+  AdobePortfolioFeed,
+  Language,
+  LocalizedText,
+  PortfolioProject,
+  ServiceId,
+} from '../types/portfolio';
 
 const VALID_CATEGORIES: ServiceId[] = ['portrait', 'commercial', 'wedding', 'color'];
+
+function toLoc(val: unknown, fallback: string): LocalizedText {
+  if (typeof val === 'string' && val.trim()) {
+    const s = val.trim();
+    return { en: s, ar: s, de: s };
+  }
+  if (val && typeof val === 'object') {
+    const o = val as Partial<Record<Language, unknown>>;
+    const en = typeof o.en === 'string' && o.en.trim() ? o.en.trim() : fallback;
+    const ar = typeof o.ar === 'string' && o.ar.trim() ? o.ar.trim() : en;
+    const de = typeof o.de === 'string' && o.de.trim() ? o.de.trim() : en;
+    return { en, ar, de };
+  }
+  return { en: fallback, ar: fallback, de: fallback };
+}
+
+function toLocStringList(val: unknown): Record<Language, string[]> | undefined {
+  if (!val || typeof val !== 'object' || Array.isArray(val)) return undefined;
+  const o = val as Partial<Record<Language, unknown>>;
+  const clean = (arr: unknown) =>
+    Array.isArray(arr) ? arr.filter((d): d is string => typeof d === 'string' && d.trim().length > 0) : [];
+  const en = clean(o.en);
+  if (en.length === 0) return undefined;
+  const ar = clean(o.ar);
+  const de = clean(o.de);
+  return { en, ar: ar.length ? ar : en, de: de.length ? de : en };
+}
 
 function normalizeProject(raw: unknown, idx: number): PortfolioProject | null {
   if (!raw || typeof raw !== 'object') return null;
@@ -18,21 +51,11 @@ function normalizeProject(raw: unknown, idx: number): PortfolioProject | null {
     ? (catRaw as ServiceId)
     : 'color';
 
-  const toLoc = (val: unknown, fallback: string) => {
-    if (typeof val === 'string' && val.trim()) {
-      return { en: val.trim(), ar: val.trim(), de: val.trim() };
-    }
-    if (val && typeof val === 'object') {
-      const o = val as Partial<Record<'en' | 'ar' | 'de', unknown>>;
-      const en = typeof o.en === 'string' && o.en.trim() ? o.en.trim() : fallback;
-      const ar = typeof o.ar === 'string' && o.ar.trim() ? o.ar.trim() : en;
-      const de = typeof o.de === 'string' && o.de.trim() ? o.de.trim() : en;
-      return { en, ar, de };
-    }
-    return { en: fallback, ar: fallback, de: fallback };
-  };
-
   const meta = (item.meta && typeof item.meta === 'object' ? item.meta : {}) as Record<string, unknown>;
+  const profileStr = typeof meta.profile === 'string' ? meta.profile : 'Adobe Calibrated LUT';
+  const tempStr = typeof meta.temperatureShift === 'string' ? meta.temperatureShift : 'D65 Calibrated';
+  const rangeStr = typeof meta.dynamicRange === 'string' ? meta.dynamicRange : '13+ EV';
+  const locationStr = typeof item.location === 'string' ? item.location : undefined;
 
   return {
     id: typeof item.id === 'string' && item.id.trim() ? item.id.trim() : `adobe-project-${idx}`,
@@ -40,7 +63,10 @@ function normalizeProject(raw: unknown, idx: number): PortfolioProject | null {
     category,
     client: typeof item.client === 'string' && item.client.trim() ? item.client.trim() : 'Adobe Portfolio',
     year: typeof item.year === 'string' || typeof item.year === 'number' ? String(item.year) : '2026',
-    location: typeof item.location === 'string' ? item.location : undefined,
+    location: locationStr,
+    locationLocalized: item.locationLocalized
+      ? toLoc(item.locationLocalized, locationStr ?? '')
+      : undefined,
     beforeImage,
     afterImage,
     objectPosition: typeof item.objectPosition === 'string' ? item.objectPosition : undefined,
@@ -49,6 +75,7 @@ function normalizeProject(raw: unknown, idx: number): PortfolioProject | null {
     deliverables: Array.isArray(item.deliverables)
       ? item.deliverables.filter((d): d is string => typeof d === 'string' && d.trim().length > 0)
       : ['Color Graded Master'],
+    deliverablesLocalized: toLocStringList(item.deliverablesLocalized),
     featured: Boolean(item.featured),
     adobeUrl:
       typeof item.adobeUrl === 'string' &&
@@ -56,9 +83,16 @@ function normalizeProject(raw: unknown, idx: number): PortfolioProject | null {
         ? item.adobeUrl
         : undefined,
     meta: {
-      profile: typeof meta.profile === 'string' ? meta.profile : 'Adobe Calibrated LUT',
-      temperatureShift: typeof meta.temperatureShift === 'string' ? meta.temperatureShift : 'D65 Calibrated',
-      dynamicRange: typeof meta.dynamicRange === 'string' ? meta.dynamicRange : '13+ EV',
+      profile: profileStr,
+      profileLocalized: meta.profileLocalized ? toLoc(meta.profileLocalized, profileStr) : undefined,
+      temperatureShift: tempStr,
+      temperatureShiftLocalized: meta.temperatureShiftLocalized
+        ? toLoc(meta.temperatureShiftLocalized, tempStr)
+        : undefined,
+      dynamicRange: rangeStr,
+      dynamicRangeLocalized: meta.dynamicRangeLocalized
+        ? toLoc(meta.dynamicRangeLocalized, rangeStr)
+        : undefined,
       retouchHours:
         typeof meta.retouchHours === 'number' && Number.isFinite(meta.retouchHours)
           ? meta.retouchHours
@@ -70,41 +104,50 @@ function normalizeProject(raw: unknown, idx: number): PortfolioProject | null {
   };
 }
 
+// Cache the in-flight/resolved feed promise so React StrictMode double-mounts
+// do not trigger an aborted duplicate request for /data/adobe-portfolio.json.
+let cachedFeedPromise: Promise<AdobePortfolioFeed> | null = null;
+
 /**
  * Quietly loads Adobe Portfolio project entries from public/data/adobe-portfolio.json.
  * Falls back silently to the curated portfolio list if unavailable.
  */
-export async function loadAdobePortfolioFeed(signal?: AbortSignal): Promise<AdobePortfolioFeed> {
-  try {
-    const res = await fetch(siteConfig.adobePortfolio.jsonPath, {
-      headers: { Accept: 'application/json' },
-      signal,
-    });
-    if (!res.ok) throw new Error(`HTTP_${res.status}`);
+export function loadAdobePortfolioFeed(): Promise<AdobePortfolioFeed> {
+  if (cachedFeedPromise) return cachedFeedPromise;
 
-    const data = (await res.json()) as Partial<AdobePortfolioFeed> & { projects?: unknown[] };
-    const list = Array.isArray(data.projects)
-      ? data.projects
-          .map((entry, idx) => normalizeProject(entry, idx))
-          .filter((entry): entry is PortfolioProject => entry !== null)
-      : [];
+  cachedFeedPromise = (async () => {
+    try {
+      const res = await fetch(siteConfig.adobePortfolio.jsonPath, {
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(`HTTP_${res.status}`);
 
-    if (list.length === 0) throw new Error('EMPTY_FEED');
+      const data = (await res.json()) as Partial<AdobePortfolioFeed> & { projects?: unknown[] };
+      const list = Array.isArray(data.projects)
+        ? data.projects
+            .map((entry, idx) => normalizeProject(entry, idx))
+            .filter((entry): entry is PortfolioProject => entry !== null)
+        : [];
 
-    return {
-      source: typeof data.source === 'string' ? data.source : 'Adobe Portfolio',
-      adobePortfolioUrl:
-        typeof data.adobePortfolioUrl === 'string' && data.adobePortfolioUrl.startsWith('http')
-          ? data.adobePortfolioUrl
-          : siteConfig.adobePortfolio.profileUrl,
-      updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : undefined,
-      projects: list,
-    };
-  } catch {
-    return {
-      source: 'Adobe Portfolio',
-      adobePortfolioUrl: siteConfig.adobePortfolio.profileUrl,
-      projects: curatedProjects,
-    };
-  }
+      if (list.length === 0) throw new Error('EMPTY_FEED');
+
+      return {
+        source: typeof data.source === 'string' ? data.source : 'Adobe Portfolio',
+        adobePortfolioUrl:
+          typeof data.adobePortfolioUrl === 'string' && data.adobePortfolioUrl.startsWith('http')
+            ? data.adobePortfolioUrl
+            : siteConfig.adobePortfolio.profileUrl,
+        updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : undefined,
+        projects: list,
+      };
+    } catch {
+      return {
+        source: 'Adobe Portfolio',
+        adobePortfolioUrl: siteConfig.adobePortfolio.profileUrl,
+        projects: curatedProjects,
+      };
+    }
+  })();
+
+  return cachedFeedPromise;
 }

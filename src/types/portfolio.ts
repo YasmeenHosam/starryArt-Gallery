@@ -16,8 +16,11 @@ export interface ServicePillar {
 
 export interface ColorGradeMeta {
   profile: string;
+  profileLocalized?: LocalizedText;
   temperatureShift: string;
+  temperatureShiftLocalized?: LocalizedText;
   dynamicRange: string;
+  dynamicRangeLocalized?: LocalizedText;
   retouchHours: number;
   software: string[];
 }
@@ -29,12 +32,14 @@ export interface PortfolioProject {
   client: string;
   year: string;
   location?: string;
+  locationLocalized?: LocalizedText;
   beforeImage: string;
   afterImage: string;
   objectPosition?: string;
   summary: LocalizedText;
   gradingNotes: LocalizedText;
   deliverables: string[];
+  deliverablesLocalized?: Record<Language, string[]>;
   featured?: boolean;
   adobeUrl?: string;
   meta: ColorGradeMeta;

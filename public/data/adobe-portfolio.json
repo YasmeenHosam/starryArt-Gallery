@@ -14,6 +14,11 @@
       "client": "Atelier Vance Paris",
       "year": "2026",
       "location": "Paris · Remote",
+      "locationLocalized": {
+        "en": "Paris · Remote",
+        "ar": "باريس · عن بُعد",
+        "de": "Paris · Remote"
+      },
       "beforeImage": "/images/work-fashion-before.jpg",
       "afterImage": "/images/work-fashion-after.jpg",
       "objectPosition": "50% 18%",
@@ -29,11 +34,21 @@
         "de": "Grünstich (+9) neutralisiert, Hautporen per Frequenztrennung erhalten und eine +420K-Lichtwärme gegen kühle Kobaltschatten gesetzt."
       },
       "deliverables": ["16-bit TIFF Print Master", "Web sRGB Suite", "Before/After Client Proof"],
+      "deliverablesLocalized": {
+        "en": ["16-bit TIFF Print Master", "Web sRGB Suite", "Before/After Client Proof"],
+        "ar": ["ماستر طباعة 16-bit TIFF", "نسخ ويب sRGB", "مقارنة قبل/بعد للعميل"],
+        "de": ["16-Bit-TIFF-Druckmaster", "Web-sRGB-Export", "Vorher/Nachher-Abnahme"]
+      },
       "featured": true,
       "meta": {
         "profile": "Starry Ochre Print v3",
         "temperatureShift": "+420K / −6 Tint",
         "dynamicRange": "13.4 EV retained",
+        "dynamicRangeLocalized": {
+          "en": "13.4 EV retained",
+          "ar": "13.4 EV محفوظة",
+          "de": "13,4 EV erhalten"
+        },
         "retouchHours": 3.5,
         "software": ["Photoshop", "Capture One Pro"]
       }
@@ -49,6 +64,11 @@
       "client": "Maison Kaelen Geneva",
       "year": "2026",
       "location": "Geneva · Remote",
+      "locationLocalized": {
+        "en": "Geneva · Remote",
+        "ar": "جنيف · عن بُعد",
+        "de": "Genf · Remote"
+      },
       "beforeImage": "/images/work-product-before.jpg",
       "afterImage": "/images/work-product-after.jpg",
       "objectPosition": "50% 50%",
@@ -64,11 +84,26 @@
         "de": "Über 140 Mikropartikel entfernt, Obsidianschwarz vertieft ohne Steinzeichnung zu verlieren und feine warme Akzente gesetzt."
       },
       "deliverables": ["Layered PSD Archive", "E-commerce Clean Cutout", "Billboard TIFF"],
+      "deliverablesLocalized": {
+        "en": ["Layered PSD Archive", "E-commerce Clean Cutout", "Billboard TIFF"],
+        "ar": ["أرشيف PSD بطبقات مفتوحة", "قص نظيف للمتاجر الإلكترونية", "ملف TIFF للوحات الإعلانية"],
+        "de": ["Ebenen-PSD-Archiv", "E-Commerce-Freisteller", "Billboard-TIFF"]
+      },
       "featured": true,
       "meta": {
         "profile": "Jewel Specular D65",
         "temperatureShift": "+180K / Neutral",
+        "temperatureShiftLocalized": {
+          "en": "+180K / Neutral",
+          "ar": "+180K / محايد",
+          "de": "+180K / Neutral"
+        },
         "dynamicRange": "14.0 EV controlled",
+        "dynamicRangeLocalized": {
+          "en": "14.0 EV controlled",
+          "ar": "14.0 EV متوازنة",
+          "de": "14,0 EV kontrolliert"
+        },
         "retouchHours": 5,
         "software": ["Photoshop", "Camera Raw"]
       }
@@ -84,6 +119,11 @@
       "client": "Lina & Marco Studio",
       "year": "2025",
       "location": "Florence · Remote",
+      "locationLocalized": {
+        "en": "Florence · Remote",
+        "ar": "فلورنسا · عن بُعد",
+        "de": "Florenz · Remote"
+      },
       "beforeImage": "/images/work-wedding-before.jpg",
       "afterImage": "/images/work-wedding-after.jpg",
       "objectPosition": "50% 42%",
@@ -99,11 +139,21 @@
         "de": "Maßgeschneiderte Portra-inspirierte Gradationskurve bewahrt Spitzenzeichnung im Gegenlicht und kühlt die Kolonnadenschatten sanft ab."
       },
       "deliverables": ["680-Image Lightroom Catalog", "45 Hero Retouched Prints", "Album Spread Color Proofs"],
+      "deliverablesLocalized": {
+        "en": ["680-Image Lightroom Catalog", "45 Hero Retouched Prints", "Album Spread Color Proofs"],
+        "ar": ["كتالوج Lightroom لـ 680 صورة", "45 صورة رئيسية معدّلة للطباعة", "بروفات ألوان لصفحات الألبوم"],
+        "de": ["Lightroom-Katalog (680 Bilder)", "45 retuschierte Print-Motive", "Album-Farbproofs"]
+      },
       "featured": true,
       "meta": {
         "profile": "Florentine Film Warmth",
         "temperatureShift": "+650K / +4 Tint",
         "dynamicRange": "12.8 EV film curve",
+        "dynamicRangeLocalized": {
+          "en": "12.8 EV film curve",
+          "ar": "12.8 EV منحنى فيلم",
+          "de": "12,8 EV Filmkurve"
+        },
         "retouchHours": 2.5,
         "software": ["Lightroom Classic", "Photoshop"]
       }
@@ -119,6 +169,11 @@
       "client": "Helios Architectural Press",
       "year": "2026",
       "location": "Mallorca · Remote",
+      "locationLocalized": {
+        "en": "Mallorca · Remote",
+        "ar": "مايوركا · عن بُعد",
+        "de": "Mallorca · Remote"
+      },
       "beforeImage": "/images/work-estate-before.jpg",
       "afterImage": "/images/work-estate-after.jpg",
       "objectPosition": "50% 50%",
@@ -134,11 +189,21 @@
         "de": "2700K-Innenbeleuchtung mit tiefblauem Abendhimmel abgestimmt, stürzende Linien korrigiert und Poolreflexionen beruhigt."
       },
       "deliverables": ["Editorial Spread TIFF", "Web Gallery Exports", "HDR Blending Master"],
+      "deliverablesLocalized": {
+        "en": ["Editorial Spread TIFF", "Web Gallery Exports", "HDR Blending Master"],
+        "ar": ["ملف TIFF للنشر التحريري", "نسخ جاهزة لمعارض الويب", "ماستر دمج HDR"],
+        "de": ["Editorial-Doppelseite (TIFF)", "Webgalerie-Exporte", "HDR-Blending-Master"]
+      },
       "featured": true,
       "meta": {
         "profile": "Midnight Azure Arch LUT",
         "temperatureShift": "Split 2700K / 7100K",
         "dynamicRange": "15.2 EV blended",
+        "dynamicRangeLocalized": {
+          "en": "15.2 EV blended",
+          "ar": "15.2 EV مدمجة",
+          "de": "15,2 EV geblendet"
+        },
         "retouchHours": 4,
         "software": ["Photoshop", "Lightroom Classic", "Color.io"]
       }
@@ -154,6 +219,11 @@
       "client": "Osteria Solis",
       "year": "2026",
       "location": "Milan · Remote",
+      "locationLocalized": {
+        "en": "Milan · Remote",
+        "ar": "ميلانو · عن بُعد",
+        "de": "Mailand · Remote"
+      },
       "beforeImage": "/images/work-food-before.jpg",
       "afterImage": "/images/work-food-after.jpg",
       "objectPosition": "50% 50%",
@@ -169,11 +239,21 @@
         "de": "Gerichteter Lichtabfall um den Tellerrand, selektive Safran-Sättigung und feine Reinigung für den hochwertigen Menüdruck."
       },
       "deliverables": ["Menu Print Masters", "Social Editorial Crops", "Warm Candlelight Preset"],
+      "deliverablesLocalized": {
+        "en": ["Menu Print Masters", "Social Editorial Crops", "Warm Candlelight Preset"],
+        "ar": ["ماستر طباعة القوائم", "مقاسات مخصصة للشبكات", "بريسيت إضاءة الشموع الدافئة"],
+        "de": ["Menü-Druckmaster", "Social-Editorial-Crops", "Warmes Kerzenlicht-Preset"]
+      },
       "featured": false,
       "meta": {
         "profile": "Chiaroscuro Table v2",
         "temperatureShift": "+310K / −2 Tint",
         "dynamicRange": "12.1 EV rich shadows",
+        "dynamicRangeLocalized": {
+          "en": "12.1 EV rich shadows",
+          "ar": "12.1 EV ظلال غنية",
+          "de": "12,1 EV satte Tiefen"
+        },
         "retouchHours": 2,
         "software": ["Capture One Pro", "Photoshop"]
       }
@@ -189,6 +269,11 @@
       "client": "Northlight Travel Quarterly",
       "year": "2026",
       "location": "Dolomites · Remote",
+      "locationLocalized": {
+        "en": "Dolomites · Remote",
+        "ar": "الدولوميت · عن بُعد",
+        "de": "Dolomiten · Remote"
+      },
       "beforeImage": "/images/work-alpine-before.jpg",
       "afterImage": "/images/service-color.jpg",
       "objectPosition": "50% 45%",
@@ -204,11 +289,21 @@
         "de": "Nebellichter zurückgeholt, Gratkontraste herausgearbeitet, tiefe Petrolschatten geformt und einen sanften Roségold-Horizont gesetzt."
       },
       "deliverables": ["Large-Format Print TIFF", "Custom Mountain LUT", "Web Editorial Suite"],
+      "deliverablesLocalized": {
+        "en": ["Large-Format Print TIFF", "Custom Mountain LUT", "Web Editorial Suite"],
+        "ar": ["ملف TIFF للطباعة الكبيرة", "ملف LUT مخصص للمشاهد الجبلية", "حزمة النشر التحريري للويب"],
+        "de": ["Großformat-Druck-TIFF", "Individuelles Mountain-LUT", "Web-Editorial-Suite"]
+      },
       "featured": false,
       "meta": {
         "profile": "Dolomite Twilight LUT",
         "temperatureShift": "Split 3400K / 6800K",
         "dynamicRange": "14.3 EV recovered",
+        "dynamicRangeLocalized": {
+          "en": "14.3 EV recovered",
+          "ar": "14.3 EV مستعادة",
+          "de": "14,3 EV wiederhergestellt"
+        },
         "retouchHours": 3,
         "software": ["Lightroom Classic", "Color.io", "Photoshop"]
       }
