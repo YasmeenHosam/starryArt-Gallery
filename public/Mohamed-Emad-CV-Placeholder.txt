@@ -1,0 +1,19 @@
+MOHAMED EMAD — STARRY ART
+Senior Photo Editor, High-End Retoucher & Colorist
+Remote Worldwide · Cairo (UTC+2)
+Email: hello@starryart.studio
+Availability: Freelance Commissions & Remote Roles
+
+SUMMARY
+Placeholder CV file generated with the Starry Art portfolio.
+Replace /public/Mohamed-Emad-CV-Placeholder.txt with your final PDF resume
+and update siteConfig.contact.cvUrl in src/data/siteConfig.ts.
+
+CORE DISCIPLINES
+- Portrait & Fashion Retouching (Frequency separation, micro dodge & burn)
+- Commercial & Product Retouching (Jewelry, glass, watches, packaging)
+- Wedding & Editorial Color Grading (Full-gallery Lightroom consistency)
+- Color Calibration, LUT Development & Archival Photo Restoration
+
+TOOLKIT
+Adobe Photoshop · Lightroom Classic · Capture One Pro · Camera Raw · Color.io
